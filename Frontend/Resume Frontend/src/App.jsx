@@ -6,7 +6,7 @@ import { BuilderPage } from './pages/BuilderPage';
 function App() {
   return(  
   <Routes>
-    <Route path='/' element={<Experiences />} />
+    <Route path='/' element={<BuilderPage />} />
   </Routes>
   );
 

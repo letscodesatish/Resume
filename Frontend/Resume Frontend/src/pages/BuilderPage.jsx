@@ -1,4 +1,5 @@
-
+import { Experiences } from "./Experiences";
+import { EducationalQualifications } from "./EducationalQualifications";
 
 export function BuilderPage() {
 
@@ -15,8 +16,8 @@ export function BuilderPage() {
                 <input type="text" placeholder="Short Summary" />
                 <input type="text" placeholder="Skills" />
                 <input type="text" placeholder="Target Job" />
-                <input type="text" placeholder="Number of Experience" />
-                <input type="text" placeholder="No. of Educational Qualifications"/>
+                <Experiences></Experiences>
+                <EducationalQualifications></EducationalQualifications>
             </form>
         </>
     );

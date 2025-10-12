@@ -13,6 +13,7 @@ export function Experiences() {
         company: "",
         startYear: "",
         endYear: "",
+        details: "",
       }
     ])
   };
@@ -53,6 +54,7 @@ export function Experiences() {
             <input type="text" name="startYear" placeholder="Start Year" value={experience.startYear} onChange={(e)=> handleChangeExperience(e, index)} />
             <input type="text" name="endYear" placeholder="End Year" value={experience.endYear} onChange={(e)=> handleChangeExperience(e, index)} />
             <button type="button" onClick={() => removeExperience(index)}>Remove Experience</button>
+            <input type="text" name="details" placeholder = "Details of work" value = {experience.details} onChange={(e)=> handleChangeExperience(e, index)}/>
             <hr />
           </div>
         ))}
