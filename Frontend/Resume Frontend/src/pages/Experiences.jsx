@@ -1,4 +1,4 @@
-export function Experiences(experiences, setExperience) {
+export function Experiences({ experiences, setExperience }) {
   function addExperience() {
     setExperience([
       ...experiences,

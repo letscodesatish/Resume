@@ -1,4 +1,4 @@
-export function EducationalQualifications(eduDetails, setEduDetails) {
+export function EducationalQualifications({eduDetails, setEduDetails}) {
   function addEduDetails() {
     setEduDetails([
       ...eduDetails,
