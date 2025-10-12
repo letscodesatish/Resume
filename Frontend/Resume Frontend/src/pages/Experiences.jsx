@@ -1,9 +1,4 @@
-import { useState } from "react";
-
-export function Experiences() {
-  // const [expCount, setExpCount] = useState(0);
-  const [experiences, setExperience] = useState([]);
-
+export function Experiences(experiences, setExperience) {
   function addExperience() {
     setExperience([
       ...experiences,
@@ -14,12 +9,14 @@ export function Experiences() {
         startYear: "",
         endYear: "",
         details: "",
-      }
-    ])
-  };
+      },
+    ]);
+  }
 
   function removeExperience(indexToRemove) {
-    const updatedExperiences = experiences.filter((_, index) => index !== indexToRemove);
+    const updatedExperiences = experiences.filter(
+      (_, index) => index !== indexToRemove
+    );
     setExperience(updatedExperiences);
   }
 
@@ -49,18 +46,52 @@ export function Experiences() {
           <div key={experience.id}>
             <h3>Experience {index + 1}</h3>
             {/* Bind the input's value to the state to make it a "controlled component" */}
-            <input type="text" name="jobTitle" placeholder="Job Title" value={experience.jobTitle} onChange={(e)=> handleChangeExperience(e, index)}/>
-            <input type="text" name="company" placeholder="Company" value={experience.company} onChange={(e)=> handleChangeExperience(e, index)}/>
-            <input type="text" name="startYear" placeholder="Start Year" value={experience.startYear} onChange={(e)=> handleChangeExperience(e, index)} />
-            <input type="text" name="endYear" placeholder="End Year" value={experience.endYear} onChange={(e)=> handleChangeExperience(e, index)} />
-            <button type="button" onClick={() => removeExperience(index)}>Remove Experience</button>
-            <input type="text" name="details" placeholder = "Details of work" value = {experience.details} onChange={(e)=> handleChangeExperience(e, index)}/>
+            <input
+              type="text"
+              name="jobTitle"
+              placeholder="Job Title"
+              value={experience.jobTitle}
+              onChange={(e) => handleChangeExperience(e, index)}
+            />
+            <input
+              type="text"
+              name="company"
+              placeholder="Company"
+              value={experience.company}
+              onChange={(e) => handleChangeExperience(e, index)}
+            />
+            <input
+              type="text"
+              name="startYear"
+              placeholder="Start Year"
+              value={experience.startYear}
+              onChange={(e) => handleChangeExperience(e, index)}
+            />
+            <input
+              type="text"
+              name="endYear"
+              placeholder="End Year"
+              value={experience.endYear}
+              onChange={(e) => handleChangeExperience(e, index)}
+            />
+            <button type="button" onClick={() => removeExperience(index)}>
+              Remove Experience
+            </button>
+            <input
+              type="text"
+              name="details"
+              placeholder="Details of work"
+              value={experience.details}
+              onChange={(e) => handleChangeExperience(e, index)}
+            />
             <hr />
           </div>
         ))}
       </div>
       <div>
-        <button type="button" onClick={addExperience}>Add Experience</button>
+        <button type="button" onClick={addExperience}>
+          Add Experience
+        </button>
       </div>
     </>
   );
