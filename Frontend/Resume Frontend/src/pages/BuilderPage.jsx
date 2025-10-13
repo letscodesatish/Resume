@@ -1,34 +1,21 @@
-import { useEffect, useState, } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { Experiences } from "./Experiences";
 import { EducationalQualifications } from "./EducationalQualifications";
 
 
-export function BuilderPage({allInfo, setAllInfo}) {
+export function BuilderPage({allInfo, setAllInfo, resumeDets, setResumeDets, experiences, setExperience, eduDetails, setEduDetails}) {
   // State is now a single object, not an array
-  const [resumeDets, setResumeDets] = useState({
-    fullName: "",
-    email: "",
-    phoneNumber: "",
-    address: "",
-    shortSummary: "",
-    skills: "",
-    targetJob: "",
-  });
-
-  const navigate = useNavigate();
   
-  const [experiences, setExperience] = useState([]);
-  const [eduDetails, setEduDetails] = useState([]);
-
+  const navigate = useNavigate();
   useEffect(()=>{
     setAllInfo([
         resumeDets,
         ...experiences,
         ...eduDetails,
     ])
-    console.log(allInfo)
     
+    console.log(allInfo)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeDets, experiences, eduDetails]);
 
@@ -41,10 +28,33 @@ export function BuilderPage({allInfo, setAllInfo}) {
     });
   }
 
-  function handleSubmit(event) {
+  function handleClear() {
+    localStorage.removeItem('edu')
+    localStorage.removeItem('exp')
+    localStorage.removeItem('profile')
+    localStorage.removeItem('info')
+    
+    setAllInfo([])
+    setEduDetails([])
+    setExperience([])
+    setResumeDets({
+      fullName: "",
+      email: "",
+      phoneNumber: "",
+      address: "",
+      shortSummary: "",
+      skills: "",
+      targetJob: "",
+    })
+  }
+
+  async function handleSubmit(event) {
     event.preventDefault();
 
+    // Instead of navigating, we will send data to the backend
     navigate('/displayInfo')
+
+    
   }
 
 
@@ -75,6 +85,9 @@ export function BuilderPage({allInfo, setAllInfo}) {
         <button type="submit">
             Submit
         </button>
+        <div>
+          <button type="button" onClick = { handleClear }>Clear</button>
+        </div>
       </form>
     </>
   );

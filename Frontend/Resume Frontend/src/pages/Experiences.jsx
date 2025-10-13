@@ -77,12 +77,12 @@ export function Experiences({ experiences, setExperience }) {
             <button type="button" onClick={() => removeExperience(index)}>
               Remove Experience
             </button>
-            <input
-              type="text"
+            <textarea
               name="details"
-              placeholder="Details of work"
+              placeholder="Details of work (one point per line)"
               value={experience.details}
               onChange={(e) => handleChangeExperience(e, index)}
+              rows="4"
             />
             <hr />
           </div>
