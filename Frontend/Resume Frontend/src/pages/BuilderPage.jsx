@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, } from "react";
+import { useNavigate } from "react-router";
 import { Experiences } from "./Experiences";
 import { EducationalQualifications } from "./EducationalQualifications";
 
-export function BuilderPage() {
+
+export function BuilderPage({allInfo, setAllInfo}) {
   // State is now a single object, not an array
   const [resumeDets, setResumeDets] = useState({
     fullName: "",
@@ -14,7 +16,8 @@ export function BuilderPage() {
     targetJob: "",
   });
 
-  const [allInfo, setAllInfo] = useState([])
+  const navigate = useNavigate();
+  
   const [experiences, setExperience] = useState([]);
   const [eduDetails, setEduDetails] = useState([]);
 
@@ -24,6 +27,7 @@ export function BuilderPage() {
         ...experiences,
         ...eduDetails,
     ])
+    console.log(allInfo)
   }, [resumeDets, experiences, eduDetails]);
 
 
@@ -35,9 +39,12 @@ export function BuilderPage() {
     });
   }
 
-  function handleSubmit() {
-    console.log(allInfo)
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    navigate('/displayInfo')
   }
+
 
   return (
     <>
@@ -45,7 +52,7 @@ export function BuilderPage() {
         <h1>Resume Builder</h1>
       </div>
       {/* We no longer need to map over an array */}
-      <form action="displayinfo">
+      <form onSubmit={handleSubmit}>
         <div>
           <input type="text" placeholder="Name" name="fullName" value={resumeDets.fullName} onChange={handleChangeResumeDets} />
           <input type="email" placeholder="Email" name="email" value={resumeDets.email} onChange={handleChangeResumeDets} />
@@ -63,7 +70,7 @@ export function BuilderPage() {
           eduDetails={eduDetails}
           setEduDetails={setEduDetails}
         ></EducationalQualifications>
-        <button type="submit" onClick={handleSubmit}>
+        <button type="submit">
             Submit
         </button>
       </form>
