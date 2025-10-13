@@ -12,11 +12,16 @@ export function DisplayInfo({allInfo}) {
 
           {allInfo.map((elem, index)=>(
             <div key = { index }>
-                { Object.entries(elem).map(([key, value])=>(
-                    <p key={key}>
-                        {key}: {value}
-                    </p>
-                ))  }
+                { Object.entries(elem).map(([key, value])=>{
+                    if (key !== "id") {
+                        return (
+                            <p key={key}>
+                                {key}: {value}
+                            </p>
+                        );
+                    }
+                    })  
+                }
             </div>
           ))}  
         </>
