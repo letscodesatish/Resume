@@ -28,6 +28,8 @@ export function BuilderPage({allInfo, setAllInfo}) {
         ...eduDetails,
     ])
     console.log(allInfo)
+    
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeDets, experiences, eduDetails]);
 
 
