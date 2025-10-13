@@ -37,7 +37,7 @@ function App() {
   return(  
   <Routes>
     <Route path='/' element={<BuilderPage allInfo = {allInfo} setAllInfo = {setAllInfo} resumeDets = {resumeDets} setResumeDets = {setResumeDets} experiences = {experiences} setExperience = {setExperience} eduDetails = {eduDetails} setEduDetails = {setEduDetails}/>} />
-    <Route path='/displayInfo' element={<DisplayInfo allInfo = {allInfo} resumeDets = {resumeDets} experiences = {experiences} eduDetails = {eduDetails}  />} />
+    <Route path='/displayInfo' element={<DisplayInfo resumeDets = {resumeDets} experiences = {experiences} eduDetails = {eduDetails}  />} />
   </Routes>
   );
 

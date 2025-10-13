@@ -40,7 +40,7 @@ export function Experiences({ experiences, setExperience }) {
   return (
     <>
       <div>
-        <h1>Experiences</h1>
+        <h2>Experiences</h2>
         {experiences.map((experience, index) => (
           // Use the unique ID as the key
           <div key={experience.id}>
