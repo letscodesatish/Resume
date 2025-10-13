@@ -1,2 +1,3 @@
-streamlit
-docx 
+Flask
+Flask-Cors
+python-docx
