@@ -1,25 +1,25 @@
 from docx import Document
 
 def build_resume(data):
-    doc=Document()
-    doc.add_heading(data["name"],0)
-    doc.add_paragraph(f"Email: {data['email']} | Phone: {data['phone']} | Location: {data['location']}")
-    doc.add_heading("summary",level=1)
-    doc.add_paragraph(data["summary"])
-    doc.add_heading("Experience",level=1)
-    for exp in data["experience"]:
-        doc.add_paragraph(f"{exp['title']} at {exp['company']} ({exp['start']}- {exp['end']})",style="List Bullet")
-        for point in exp["details"]:
-            doc.add_paragraph(point,style="List Bullet 2")
-    doc.add_heading("Education",level=1)
-    for edu in data["education"]:
-        doc.add_paragraph(f"{edu['degree']}-{edu['institute']} ({edu['year']})")
-    doc.add_heading("Skills",level=1)
-    doc.add_paragraph(", ".join(data["skills"]))
-    doc.save("Resume.docx")
+    doc = Document()
+    doc.add_heading(data.get("name", ""), 0)
+    doc.add_paragraph(f"Email: {data.get('email', '')} | Phone: {data.get('phone', '')} | Location: {data.get('location', '')}")
+    doc.add_heading("Summary", level=1)
+    doc.add_paragraph(data.get("summary", ""))
+    doc.add_heading("Experience", level=1)
+    for exp in data.get("experience", []):
+        doc.add_paragraph(f"{exp.get('title', '')} at {exp.get('company', '')} ({exp.get('start', '')}- {exp.get('end', '')})", style="List Bullet")
+        for point in exp.get("details", []):
+            doc.add_paragraph(point, style="List Bullet 2")
+    doc.add_heading("Education", level=1)
+    for edu in data.get("education", []):
+        doc.add_paragraph(f"{edu.get('degree', '')}-{edu.get('institute', '')} ({edu.get('year', '')})")
+    doc.add_heading("Skills", level=1)
+    doc.add_paragraph(", ".join(data.get("skills", [])))
+    return doc
 
 def build_cover_letter(data):
-    doc=Document()
+    doc = Document()
     doc.add_paragraph(f"Dear Hiring Manager,\n")
     doc.add_paragraph(
         f"I am excited to apply for the position of {data['target_role']}. "
@@ -29,11 +29,11 @@ def build_cover_letter(data):
     doc.add_paragraph(
         "In my previous role, I gained valuable experience, including:"
     )
-    for exp in data["experience"]:
-        for point in exp["details"]:
-            doc.add_paragraph(point,style="List Bullet")
+    for exp in data.get("experience", []):
+        for point in exp.get("details", []):
+            doc.add_paragraph(point, style="List Bullet")
     doc.add_paragraph("\nSincerely,\n" + data["name"])
-    doc.save("CoverLetter.docx")
+    return doc
 
 if __name__=="__main__":
     # Collect user information
@@ -65,5 +65,7 @@ if __name__=="__main__":
             }
         ]
     }
-    build_resume(data)
-    build_cover_letter(data)
+    resume_doc = build_resume(data)
+    resume_doc.save("Resume.docx")
+    cover_letter_doc = build_cover_letter(data)
+    cover_letter_doc.save("CoverLetter.docx")
