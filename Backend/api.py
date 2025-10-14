@@ -6,7 +6,7 @@ import os
 import io
 
 app = Flask(__name__)
-CORS(app) # This will allow your frontend to make requests to your Flask app
+CORS(app, resources={r"/api/*": {"origins": "https://resume-maker-zeta-mauve.vercel.app"}})
 
 # This helper function will transform the frontend data structure
 # to what your build_resume and build_cover_letter functions expect.
