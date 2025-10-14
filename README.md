@@ -79,4 +79,29 @@ You'll need to run the frontend and backend servers in separate terminals.
     ```
     The React application will open in your browser, usually at `http://localhost:5173`.
 
+# 🎉 First Stable Release (v1.0.0)
+
+This release marks the first stable version of the **Resume & Cover Letter Builder** — a full-stack web application that helps users quickly generate professional resumes and cover letters in .docx format.
+
+✨ **Highlights**
+- Simple and intuitive React-based frontend
+- Flask backend for handling resume generation
+- Dynamic .docx document creation using `python-docx`
+- Fully deployed: Frontend on Vercel | Backend on Render
+- Streamlined client-server workflow
+
+🛠 **Tech Stack**
+- Frontend: React.js + Vite
+- Backend: Python + Flask
+- Document Generator: python-docx
+
+🚀 **Live Deployment**
+- Frontend: https://resume-maker-zeta-mauve.vercel.app/
+- Backend: Deployed on Render
+
+👥 **Contributors**
+- [letscodesatish](https://github.com/letscodesatish)
+- [unexperiencedone](https://github.com/unexperiencedone)
+
+
 Now you can fill out the form and generate your resume!
