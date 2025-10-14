@@ -17,8 +17,8 @@ export function DisplayInfo({ resumeDets, experiences, eduDetails }) {
     };
 
     try {
-const response = await fetch("/api/build", {
-        method: "POST",
+      // IMPORTANT: Replace this with the URL of your deployed backend
+      const response = await fetch("https://your-backend-url.com/api/build", {        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
