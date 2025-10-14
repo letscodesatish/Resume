@@ -97,7 +97,7 @@ export function DisplayInfo({ resumeDets, experiences, eduDetails }) {
         </button>
       </div>
       <div>
-        <button type="submit" onClick={handleSubmit}>
+        <button type="button" onClick={handleSubmit}>
           Download
         </button>
       </div>
