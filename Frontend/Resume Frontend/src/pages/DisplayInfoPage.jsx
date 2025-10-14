@@ -18,7 +18,7 @@ export function DisplayInfo({ resumeDets, experiences, eduDetails }) {
 
     try {
       // IMPORTANT: Replace this with the URL of your deployed backend
-      const response = await fetch("https://resume-maker-backend-tr7b.onrender.com", {        method: "POST",
+      const response = await fetch("https://resume-maker-backend-tr7b.onrender.com/api/build", {        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
