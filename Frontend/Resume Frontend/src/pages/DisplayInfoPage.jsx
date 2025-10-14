@@ -17,7 +17,7 @@ export function DisplayInfo({ resumeDets, experiences, eduDetails }) {
     };
 
     try {
-      const response = await fetch("http://127.0.0.1:5001/api/build", {
+const response = await fetch("/api/build", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
